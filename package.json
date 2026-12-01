@@ -2,9 +2,13 @@
   "name": "advent-of-code",
   "module": "index.ts",
   "type": "module",
-  "devDependencies": {},
   "peerDependencies": {
     "bun-types": "^1.0.15",
     "typescript": "^5.0.0"
-  }
+  },
+  "scripts": {
+    "new-day": "bun scripts/new-day.ts",
+    "submit": "bun scripts/submit.ts"
+  },
+  "devDependencies": {}
 }
