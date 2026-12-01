@@ -39,6 +39,18 @@ describe('${d.id}', () => {
     console.log('${d.id} part 1:', output);
     // expect(output).toBe();
   });
+
+  // Skipped until part 1 is accepted; \`bun run submit\` unskips them.
+  test.skip('program should solve example 2', () => {
+    const output = main(exampleInput, 2);
+    expect(output).toBe(0);
+  });
+
+  test.skip('program will finish puzzle 2', () => {
+    const output = main(input, 2);
+    console.log('${d.id} part 2:', output);
+    // expect(output).toBe();
+  });
 });
 `,
 );
