@@ -1,22 +1,16 @@
 const distanceOffset = Array.from('roygbv');
 
-function buildSequence(starting: string) {
-  const idx = distanceOffset.indexOf(starting);
-  const prev = distanceOffset.slice(0, idx);
-  const rest = distanceOffset.slice(idx);
-  return [...rest, ...prev];
-}
-
 function traverse(input: string): number {
   let distance = 0;
   let position = 'r';
 
   for (const currentInstruction of input) {
-    const sequence = buildSequence(position);
+    const a = distanceOffset.indexOf(position);
+    const b = distanceOffset.indexOf(currentInstruction);
 
-    const delta = sequence.indexOf(currentInstruction);
+    const delta = ((b - a + 5) % 6) + 1;
 
-    distance += delta === 0 ? 6 : delta;
+    distance += delta;
     position = currentInstruction;
   }
 
